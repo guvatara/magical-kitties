@@ -157,8 +157,8 @@ and Magical Kitties are trademarks of Trident, Inc., and are used with permissio
 
 ## Материалы
 
-Правила и карты взяты из официальных PDF (книга правил 2e,
-Power Up!, River City, Big Adventure, дополнения, колода Kitty Cards, русские шпаргалка и бланки).
+Материалы взяты из официальных изданий игры (книга правил 2-го издания, дополнения, колода Kitty Cards).
+Русские термины — по официальной русской локализации (шпаргалка ведущего).
 
 ## Как считаются успехи
 
@@ -200,30 +200,19 @@ GM Kit, постеры-карты (`packs/maps`), русские листы-ск
 (ассеты кладутся в `assets/comics/`, `assets/gm-kit/`, `assets/maps/`, `assets/ru-sheets/` — паки `packs/comic-big`,
 `packs/gm-kit`, `packs/maps` в репо отсутствуют вместе с ними).
 
-## Русские карты (перевод 108 карт)
-
-- `cards-ru/flaws-ru.pdf`, `powers-ru.pdf`, `talents-ru.pdf` — русские версии трёх колод Kitty Cards
-  (по 36 карт; оригинальный арт и вёрстка сохранены, англоязычный текст заменён русским).
-- Источник перевода: `/home/guvatara/rpg-books/mk/mc-cards-ru.json`, генератор `gen_cards.py`
-  (Pillow: рендер 300 dpi, затирание строк цветом полосы, набор Rubik + Nunito).
-
 ## Двуязычные предметы (Таланты / Волшебные силы / Недостатки)
 
 - Названия: `Русское (English)`; описание: сначала русский перевод, затем `<hr />` и оригинальный
   английский текст (блоки «Бонусные свойства» остаются как есть).
-- Пересборка: `/home/guvatara/foundry/_bilingual.mjs` (источник — `mc-cards-ru.json` из `mk/`),
-  бэкап английских версий — `/home/guvatara/rpg-books/mk/packs-backup-en/`.
 - Лист предмета показывает описание через ProseMirror-редактор (`{{editor}}`), поэтому HTML
   отображается как текст с разметкой, а не как исходник.
 
 ### Двуязычные силы Power Up!
 
 - `pu-powers` (36 сил) — тоже двуязычные: имя `Русское (English)`, описание — перевод (основной текст + «Бонусные свойства»)
-  , затем `<hr />` и оригинал. Переводы — `/home/guvatara/rpg-books/mk/pu-powers-ru.json`,
-  скрипт — `/home/guvatara/foundry/_bilingual_pu.mjs`.
+  , затем `<hr />` и оригинал.
 
-- У базовых 36 Волшебных сил переведены и «Бонусные свойства» (ru-блок перед `<hr />`, включая добавки Power Up!):
-  `/home/guvatara/rpg-books/mk/powers-bonus-ru.json`, скрипт `/home/guvatara/foundry/_bilingual_bonus.mjs`.
+- У базовых 36 Волшебных сил переведены и «Бонусные свойства» (ru-блок перед `<hr />`, включая добавки Power Up!).
 
 ## Оформление листа котёнка (как печатный лист)
 
@@ -233,7 +222,6 @@ GM Kit, постеры-карты (`packs/maps`), русские листы-ск
   Свирепый (тёмно-синий), точки-лапки у счётчиков, блоки БО и «Описание котёнка».
 - Шаблон `templates/actor/kitty.hbs`; «Имя игрока» хранится в `flags.[magical-kitties].player`
   (в шаблоне читать через `document.flags.[magical-kitties].player`, `name="flags.magical-kitties.player"`).
-- Бэкап прежнего вида: `/home/guvatara/rpg-books/mk/backup-ui/`.
 
 ### Вкладки и прокрутка (v0.37.0)
 
