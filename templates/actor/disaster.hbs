@@ -1,0 +1,18 @@
+<section class="tab mk-sheet mk-disaster{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+
+  <section class="mk-trackers">
+    <div class="mk-tracker">
+      <span class="mk-tracker-label">Сложность</span>
+      <input type="number" name="system.difficulty.low" value="{{system.difficulty.low}}" min="3" max="6">
+      <span class="mk-slash">–</span>
+      <input type="number" name="system.difficulty.high" value="{{system.difficulty.high}}" min="3" max="6">
+      <input type="text" name="system.difficulty.note" value="{{system.difficulty.note}}" placeholder="уточнение (необязательно)" style="flex:1">
+    </div>
+  </section>
+
+  <section class="mk-block">
+    <h3>Реакции (осложнения)</h3>
+    <textarea name="system.reactions" rows="7" placeholder="Каждая строка — реакция Катастрофы">{{system.reactions}}</textarea>
+  </section>
+
+</section>

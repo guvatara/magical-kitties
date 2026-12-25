@@ -1,0 +1,917 @@
+/* Magical Kitties Save the Day — оформление листов и карточек чата */
+
+.mk-sheet {
+  --mk-accent: #c2703f;
+  --mk-accent-soft: #f6e3d3;
+  --mk-ink: #2f2a26;
+  --mk-paper: #fbf7f1;
+  --mk-line: #d9cbb8;
+  font-family: "Signika", "Georgia", serif;
+  color: var(--mk-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+
+/* --- шапка --- */
+
+.mk-header {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  background: var(--mk-accent-soft);
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.mk-portrait {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--mk-accent);
+  background: #fff;
+  cursor: pointer;
+}
+
+.mk-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.mk-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-bottom: 1px solid var(--mk-line);
+  background: transparent;
+  color: var(--mk-ink);
+  padding: 0.1rem 0.2rem;
+}
+
+.mk-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mk-xp label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.mk-xp input {
+  width: 3.2rem;
+  text-align: center;
+}
+
+.mk-hint {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* --- атрибуты --- */
+
+.mk-attrs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.mk-attr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  padding: 0.4rem;
+}
+
+.mk-attr-blocked {
+  opacity: 0.55;
+}
+
+.mk-roll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: var(--mk-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.25rem;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.mk-roll:hover {
+  filter: brightness(1.08);
+}
+
+.mk-attr-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mk-attr-latin {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.mk-attr-input {
+  width: 3.4rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mk-pool {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* --- счётчики --- */
+
+.mk-trackers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mk-tracker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+}
+
+.mk-tracker-label {
+  min-width: 6.2rem;
+  font-weight: 700;
+}
+
+.mk-tracker input[type="number"] {
+  width: 3rem;
+  text-align: center;
+}
+
+.mk-dots {
+  display: inline-flex;
+  gap: 0.22rem;
+}
+
+.mk-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--mk-line);
+  background: #fff;
+}
+
+.mk-dot.on {
+  background: var(--mk-accent);
+  border-color: var(--mk-accent);
+}
+
+.mk-dot-injury.on {
+  background: #b23a3a;
+  border-color: #b23a3a;
+}
+
+.mk-dot-treat.on {
+  background: #d9a520;
+  border-color: #d9a520;
+}
+
+.mk-btn {
+  background: #fff;
+  border: 1px solid var(--mk-line);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.mk-btn:hover {
+  background: var(--mk-accent-soft);
+}
+
+.mk-ko {
+  background: #fbecec;
+  border-color: #e2a4a4;
+}
+
+.mk-badge {
+  background: #b23a3a;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* --- блоки --- */
+
+.mk-block {
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mk-block h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--mk-line);
+  padding-bottom: 0.15rem;
+  color: var(--mk-ink);
+}
+
+.mk-sheet h3,
+.mk-sheet label,
+.mk-sheet .mk-tracker-label,
+.mk-sheet .mk-attr-label {
+  color: var(--mk-ink);
+}
+
+.mk-sheet input[type="text"],
+.mk-sheet input[type="number"],
+.mk-sheet textarea,
+.mk-sheet select,
+.mk-sheet input {
+  color: var(--mk-ink) !important;
+  background: #fff !important;
+}
+
+.mk-sheet input::placeholder,
+.mk-sheet textarea::placeholder {
+  color: #a29686;
+}
+
+.mk-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.mk-block input[type="text"],
+.mk-block textarea,
+.mk-tracker input {
+  width: 100%;
+  border: 1px solid var(--mk-line);
+  border-radius: 5px;
+  background: #fff;
+  padding: 0.2rem 0.3rem;
+}
+
+.mk-block textarea {
+  resize: vertical;
+}
+
+.mk-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.mk-item-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.mk-item-type {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* --- диалог проверки --- */
+
+.mk-dialog .form-group {
+  display: grid;
+  grid-template-columns: 1fr 9.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.mk-dialog .form-group > input[type="number"] {
+  text-align: center;
+}
+
+.mk-dialog .hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.mk-dialog .notes {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin: 0.4rem 0 0;
+}
+
+/* --- карточка в чате --- */
+
+.mk-chat-card {
+  border: 1px solid var(--mk-line, #d9cbb8);
+  border-radius: 8px;
+  background: #fbf7f1;
+  padding: 0.45rem 0.6rem;
+  color: #2f2a26;
+}
+
+.mk-chat-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.mk-chat-actor {
+  border-radius: 50%;
+  border: 1px solid #c2703f;
+  object-fit: cover;
+}
+
+.mk-chat-title {
+  font-weight: 700;
+}
+
+.mk-chat-sub {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.mk-dice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.45rem 0 0.2rem;
+}
+
+.mk-die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 5px;
+  border: 1px solid #b9aa95;
+  font-weight: 700;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.mk-die.success {
+  background: #c2703f;
+  border-color: #8f4b22;
+  color: #fff;
+}
+
+.mk-die.fail {
+  color: #8b7f70;
+}
+
+.mk-successes {
+  font-size: 0.9rem;
+}
+
+.mk-outcome {
+  margin: 0.35rem 0 0.2rem;
+  padding: 0.3rem 0.4rem;
+  border-left: 3px solid #c2703f;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.mk-outcome-fail {
+  border-left-color: #b23a3a;
+}
+
+.mk-outcome-bonus,
+.mk-outcome-super {
+  border-left-color: #3f8f4f;
+}
+
+.mk-list {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+}
+
+.mk-list ul {
+  margin: 0.15rem 0 0.2rem 1.1rem;
+  padding: 0;
+}
+
+.mk-list summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   Лист котёнка в стиле бумажного листа из наборов (печатный дизайн)
+   Скоуплено под .mk-kitty, чтобы не трогать лист Врага/Катастрофы
+   ============================================================ */
+
+.window-content.mk-kitty-wrap {
+  --k-cream: #f9f1e6;
+  --k-cream-2: #f4e6d4;
+  --k-ink: #23323d;
+  --k-blue: #2f6e8e;
+  --k-blue-soft: #4a8fb2;
+  --k-teal: #2f9e8f;
+  --k-navy: #1f3a56;
+  --k-red: #b8332f;
+  --k-orange: #dd7433;
+  --k-line: #e0d1bd;
+  background:
+    radial-gradient(circle at 90% -4%, #ffffff 0 70px, #cfe6f0 71px 78px, transparent 79px),
+    linear-gradient(160deg, #fdf8f0 0%, var(--k-cream) 45%, var(--k-cream-2) 100%);
+  padding: 0.45rem 0.55rem 0.4rem;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+/* --- вкладки --- */
+
+.mk-kitty-wrap .sheet-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-kitty-wrap .sheet-tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px 6px 0 0;
+  background: #ecdfcc;
+  border: 1px solid #dbc9b2;
+  border-bottom: none;
+  color: #4a3c2c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mk-kitty-wrap .sheet-tabs a.active {
+  background: var(--k-blue);
+  border-color: var(--k-blue);
+  color: #fff;
+}
+
+.mk-kitty-wrap .tab {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.1rem 0.15rem 0.2rem;
+  gap: 0.45rem;
+  scrollbar-gutter: stable;
+}
+
+.mk-kitty-wrap .tab.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-kitty-wrap .mk-header {
+  flex: none;
+  padding-bottom: 0.15rem;
+}
+
+/* --- шапка --- */
+
+.mk-kitty-wrap .mk-header {
+  background: transparent;
+  border: none;
+  align-items: flex-end;
+  gap: 0.8rem;
+  padding: 0.1rem 0.1rem 0.25rem;
+}
+
+.mk-kitty-wrap .mk-portrait {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--k-blue);
+  box-shadow: 0 2px 5px rgba(31, 58, 86, 0.2);
+}
+
+.mk-kitty-wrap .mk-field-label {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--k-blue);
+  margin-bottom: -0.25rem;
+}
+
+.mk-kitty-wrap .mk-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  border-bottom: 2px solid var(--k-blue);
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--k-ink) !important;
+  padding: 0.05rem 0.15rem;
+}
+
+.mk-kitty-wrap .mk-name-sub {
+  font-size: 0.95rem;
+  border-bottom-width: 1px;
+  border-bottom-color: #b9cfdb;
+}
+
+/* --- цветные полосы-заголовки --- */
+
+.mk-kitty-wrap .mk-band {
+  margin: 0;
+  padding: 0.18rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--k-blue);
+  color: #fff !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.mk-kitty-wrap .mk-b-desc .mk-band { background: #4a8fb2; }
+.mk-kitty-wrap .mk-b-talent .mk-band { background: #4a8fb2; }
+.mk-kitty-wrap .mk-b-power .mk-band { background: var(--k-blue); }
+.mk-kitty-wrap .mk-b-flaw .mk-band { background: var(--k-red); }
+.mk-kitty-wrap .mk-b-xp .mk-band { background: var(--k-blue); }
+.mk-kitty-wrap .mk-band-navy { background: var(--k-navy); }
+
+/* --- блоки --- */
+
+.mk-kitty-wrap .mk-block {
+  background: #fff;
+  border: 1px solid var(--k-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.45rem 0.45rem;
+  gap: 0.3rem;
+  box-shadow: 0 1px 2px rgba(31, 58, 86, 0.07);
+}
+
+.mk-kitty-wrap .mk-block input[type="text"],
+.mk-kitty-wrap .mk-block textarea {
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  padding: 0.25rem 0.35rem;
+  font-size: 0.9rem;
+  color: var(--k-ink) !important;
+  background: #fff !important;
+}
+
+.mk-kitty-wrap .mk-two-col > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* --- счётчики --- */
+
+.mk-kitty-wrap .mk-trackers {
+  gap: 0.4rem;
+}
+
+.mk-kitty-wrap .mk-tracker {
+  background: #fff;
+  border: 1px solid var(--k-line);
+  border-radius: 6px;
+  padding: 0.35rem 0.45rem 0.4rem;
+  gap: 0.3rem;
+  box-shadow: 0 1px 2px rgba(31, 58, 86, 0.07);
+}
+
+.mk-kitty-wrap .mk-t-owie .mk-band { background: var(--k-red); }
+.mk-kitty-wrap .mk-t-injury .mk-band { background: #8c1f1c; }
+.mk-kitty-wrap .mk-t-treat .mk-band { background: var(--k-orange); }
+
+.mk-kitty-wrap .mk-tracker input[type="number"] {
+  width: 3rem;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  background: #fff !important;
+  color: var(--k-ink) !important;
+}
+
+.mk-kitty-wrap .mk-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid #cbbca8;
+  background: #fff;
+  position: relative;
+}
+
+.mk-kitty-wrap .mk-dot.on {
+  background: var(--k-red);
+  border-color: #8c1f1c;
+}
+
+.mk-kitty-wrap .mk-dot-injury.on {
+  background: #7d1a1a;
+  border-color: #5c1010;
+}
+
+.mk-kitty-wrap .mk-dot-treat.on {
+  background: var(--k-orange);
+  border-color: #b2541d;
+}
+
+.mk-kitty-wrap .mk-dot.on::after {
+  content: "🐾";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.mk-kitty-wrap .mk-btn {
+  background: #fff;
+  border: 1px solid #cbbca8;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.82rem;
+  color: var(--k-ink);
+}
+
+.mk-kitty-wrap .mk-btn:hover {
+  background: #fdf3e6;
+}
+
+.mk-kitty-wrap .mk-hint {
+  color: #84735f;
+  opacity: 1;
+  font-size: 0.76rem;
+}
+
+.mk-kitty-wrap .mk-xp label {
+  color: var(--k-ink);
+  font-weight: 600;
+}
+
+.mk-kitty-wrap .mk-xp input {
+  font-weight: 700;
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  background: #fff !important;
+  color: var(--k-ink) !important;
+}
+
+/* --- характеристики-кружки --- */
+
+.mk-kitty-wrap .mk-attrs {
+  gap: 0.4rem;
+}
+
+.mk-kitty-wrap .mk-attr {
+  background: transparent;
+  border: none;
+  padding: 0.1rem;
+  gap: 0.3rem;
+}
+
+.mk-kitty-wrap .mk-attr-cute { --attr-color: var(--k-teal); }
+.mk-kitty-wrap .mk-attr-cunning { --attr-color: var(--k-blue); }
+.mk-kitty-wrap .mk-attr-fierce { --attr-color: var(--k-navy); }
+
+.mk-kitty-wrap .mk-roll {
+  width: 5.6rem;
+  height: 5.6rem;
+  padding: 0 0.15rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--attr-color, var(--k-blue));
+  color: var(--attr-color, var(--k-blue));
+  justify-content: center;
+  gap: 0.05rem;
+  box-shadow: 0 2px 4px rgba(31, 58, 86, 0.15);
+}
+
+.mk-kitty-wrap .mk-roll:hover {
+  filter: none;
+  background: #f4fbfa;
+  box-shadow: 0 3px 7px rgba(31, 58, 86, 0.25);
+}
+
+.mk-kitty-wrap .mk-attr-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--attr-color, var(--k-blue));
+}
+
+.mk-kitty-wrap .mk-attr-latin {
+  font-size: 0.58rem;
+  color: var(--attr-color, var(--k-blue));
+  opacity: 0.75;
+}
+
+.mk-kitty-wrap .mk-attr-input {
+  width: 3.4rem;
+  border: 2px solid var(--attr-color, var(--k-blue)) !important;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--attr-color, var(--k-blue)) !important;
+  background: #fff !important;
+}
+
+.mk-kitty-wrap .mk-pool {
+  font-size: 0.72rem;
+  color: #84735f;
+}
+
+
+/* --- прокрутка одиночных листов (Враг, Катастрофа, предмет) --- */
+.window-content > .mk-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Вкладки листа Врага (вкладки: Статы / Описание / Приключения)
+   ============================================================ */
+
+.window-content.mk-foe-wrap {
+  --mk-accent: #c2703f;
+  --mk-accent-soft: #f6e3d3;
+  --mk-ink: #2f2a26;
+  --mk-paper: #fbf7f1;
+  --mk-line: #d9cbb8;
+  --k-ink: #2f2a26;
+  --k-line: #e0d1bd;
+  color: var(--mk-ink);
+  background: linear-gradient(160deg, #fdf8f0 0%, #f9f1e6 50%, #f4e6d4 100%);
+  padding: 0.45rem 0.55rem 0.4rem;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.mk-foe-wrap .sheet-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-foe-wrap .sheet-tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px 6px 0 0;
+  background: #f6e3d3;
+  border: 1px solid #d9cbb8;
+  border-bottom: none;
+  color: #5a3d2b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mk-foe-wrap .sheet-tabs a.active {
+  background: #c2703f;
+  border-color: #c2703f;
+  color: #fff;
+}
+
+.mk-foe-wrap .tab {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.1rem 0.15rem 0.2rem;
+  gap: 0.5rem;
+  scrollbar-gutter: stable;
+}
+
+.mk-foe-wrap .tab.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-foe-wrap .mk-header {
+  flex: none;
+}
+
+.mk-foe-wrap .mk-category {
+  color: var(--mk-ink) !important;
+  background: #fff !important;
+  border: 1px solid var(--mk-line);
+  border-radius: 5px;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.85rem;
+}
+
+.mk-foe-wrap .mk-btn {
+  color: var(--mk-ink);
+  background: #fff;
+}
+
+.mk-foe-wrap .mk-portrait {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid #2f6e8e;
+  background: #fff;
+  object-fit: cover;
+}
+
+.mk-foe-wrap .mk-header {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.mk-foe-wrap .mk-attrs {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* --- описание, подтянутое перетаскиванием --- */
+
+.mk-kitty-wrap .mk-desc {
+  max-height: 9rem;
+  overflow-y: auto;
+  background: #fffdf8;
+  border: 1px solid var(--k-line);
+  border-radius: 5px;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--k-ink);
+}
+
+.mk-kitty-wrap .mk-desc p {
+  margin: 0 0 0.35rem;
+}
+
+.mk-kitty-wrap .mk-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.mk-kitty-wrap .mk-desc ul,
+.mk-kitty-wrap .mk-desc ol {
+  margin: 0.15rem 0 0.35rem 1rem;
+  padding: 0;
+}
+
+.mk-kitty-wrap .mk-desc li {
+  margin: 0 0 0.15rem;
+}
+
+.mk-kitty-wrap .mk-row > input[type="text"] {
+  flex: 1 1 9rem;
+  width: auto;
+  min-width: 9rem;
+}

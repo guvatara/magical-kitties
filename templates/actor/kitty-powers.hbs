@@ -1,0 +1,52 @@
+<section class="tab mk-sheet{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+
+  <p class="mk-hint mk-drop-hint">Перетащи Талант, Волшебную силу или Недостаток на лист из компендиума — поля заполнятся сами.</p>
+
+  <section class="mk-block mk-b-talent">
+    <h3 class="mk-band">Талант: +1 кубик</h3>
+    <div class="mk-row">
+      <input type="text" name="system.talent.name" value="{{system.talent.name}}" placeholder="Название таланта">
+      <label class="mk-inline"><input type="checkbox" name="system.talent.used" {{#if system.talent.used}}checked{{/if}}> использован</label>
+      <button type="button" class="mk-btn" data-action="resetTalent">сброс</button>
+    </div>
+    {{#if system.talent.desc}}<div class="mk-desc">{{{system.talent.desc}}}</div>{{/if}}
+    <p class="mk-hint">Талант даёт +1 кубик, использовать можно один раз за сцену.</p>
+  </section>
+
+  <section class="mk-block mk-b-power">
+    <h3 class="mk-band">Волшебная сила: +2 кубика</h3>
+    <div class="mk-row">
+      <input type="text" name="system.power.name" value="{{system.power.name}}" placeholder="Название силы">
+      <label class="mk-inline"><input type="checkbox" name="system.power.used" {{#if system.power.used}}checked{{/if}}> использована</label>
+      <button type="button" class="mk-btn" data-action="resetPower">сброс</button>
+    </div>
+    {{#if system.power.desc}}<div class="mk-desc">{{{system.power.desc}}}</div>{{/if}}
+    <textarea name="system.power.features" rows="2" placeholder="Бонусные свойства силы">{{system.power.features}}</textarea>
+    <p class="mk-hint">Сила даёт +2 кубика, один раз за сцену.</p>
+    {{#if mk.rules.powerQuirks}}
+    <div class="mk-row">
+      <input type="text" name="system.quirk" value="{{system.quirk}}" placeholder="Квирк силы: побочный эффект или ограничение">
+    </div>
+    <p class="mk-hint">Если квирк усложняет историю — котёнок получает Лакомство.</p>
+    {{/if}}
+  </section>
+
+  {{#if mk.rules.epicStunts}}
+  <section class="mk-block mk-b-flaw">
+    <h3 class="mk-band">Эпический трюк</h3>
+    <div class="mk-row">
+      <input type="text" name="system.epicStunt.text" value="{{system.epicStunt.text}}" placeholder="Что делает котёнок на пределе сил">
+      <label class="mk-inline"><input type="checkbox" name="system.epicStunt.used" {{#if system.epicStunt.used}}checked{{/if}}> использован</label>
+    </div>
+    <p class="mk-hint">Обычно тратится 2 Лакомства или срабатывает особое условие (см. Power Up!, Epic Stunts).</p>
+  </section>
+  {{/if}}
+
+  <section class="mk-block mk-b-flaw">
+    <h3 class="mk-band">Недостаток: +1 жетон Лакомства</h3>
+    <input type="text" name="system.flaw" value="{{system.flaw}}" placeholder="Например: Ленивый, Ворчливый">
+    {{#if system.flawDesc}}<div class="mk-desc">{{{system.flawDesc}}}</div>{{/if}}
+    <p class="mk-hint">За отыгрыш недостатка ведущий может дать Лакомство.</p>
+  </section>
+
+</section>

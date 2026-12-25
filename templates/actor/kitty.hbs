@@ -1,0 +1,75 @@
+<section class="tab mk-sheet{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+
+  <section class="mk-block mk-b-desc">
+    <h3 class="mk-band">Описание котёнка</h3>
+    <textarea name="system.biography" rows="3" placeholder="Биография, привычки, любимый коврик…">{{system.biography}}</textarea>
+  </section>
+
+  <section class="mk-attrs">
+    {{#each mk.attrs}}
+      <div class="mk-attr mk-attr-{{key}} {{#if (lt pool 1)}}mk-attr-blocked{{/if}}">
+        <button type="button" class="mk-roll" data-action="roll" data-attribute="{{key}}" data-tooltip="{{hint}}">
+          <span class="mk-attr-label">{{label}}</span>
+          <span class="mk-attr-latin">{{latin}}</span>
+        </button>
+        <input class="mk-attr-input" type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="6">
+        <span class="mk-pool">пул {{pool}}d6</span>
+      </div>
+    {{/each}}
+  </section>
+  {{#if mk.rules.workingTogether}}
+  <p class="mk-hint">Вместе: один котёнок кидает характеристику, второй — Талант (+1 кубик), третий — Волшебную силу (+2 кубика); успехи суммируются.</p>
+  {{/if}}
+
+  <section class="mk-trackers">
+    <div class="mk-tracker mk-t-owie">
+      <h3 class="mk-band">Текущие Царапины</h3>
+      <div class="mk-row">
+        <div class="mk-dots">{{#each mk.owiesDots}}<span class="mk-dot {{#if this}}on{{/if}}"></span>{{/each}}</div>
+        <input type="number" name="system.owies.value" value="{{system.owies.value}}" min="0" max="{{system.owies.max}}">
+        <span class="mk-slash">/</span>
+        <input type="number" name="system.owies.max" value="{{system.owies.max}}" min="0" title="Лимит Царапин">
+        <span class="mk-hint">лимит</span>
+        <button type="button" class="mk-btn" data-action="gainOwie" data-tooltip="Получить Царапину: на лимите и выше это уже Травма">+ Царапина</button>
+        <button type="button" class="mk-btn" data-action="healOwie" data-tooltip="Снять 1 Царапину">−</button>
+      </div>
+      <p class="mk-hint">Новые Царапины &gt; Лимит Царапин = +1 Травма</p>
+    </div>
+
+    <div class="mk-tracker mk-t-injury {{#if system.knockedOut}}mk-ko{{/if}}">
+      <h3 class="mk-band">Текущие Травмы</h3>
+      <div class="mk-row">
+        <div class="mk-dots">{{#each mk.injuryDots}}<span class="mk-dot mk-dot-injury {{#if this}}on{{/if}}"></span>{{/each}}</div>
+        <input type="number" name="system.injuries" value="{{system.injuries}}" min="0" max="4">
+        <span class="mk-hint">−1 кубик · нокаут с {{system.maxAttribute}}</span>
+        <button type="button" class="mk-btn" data-action="gainInjury">+</button>
+        <button type="button" class="mk-btn" data-action="healInjury">−</button>
+        {{#if system.knockedOut}}<span class="mk-badge">Обездвижен</span>{{/if}}
+      </div>
+    </div>
+
+    <div class="mk-tracker mk-t-treat">
+      <h3 class="mk-band">Жетоны Лакомства</h3>
+      <div class="mk-row">
+        <div class="mk-dots">{{#each mk.treatDots}}<span class="mk-dot mk-dot-treat {{#if this}}on{{/if}}"></span>{{/each}}</div>
+        <input type="number" name="system.treats.value" value="{{system.treats.value}}" min="0">
+        <span class="mk-slash">/</span>
+        <input type="number" name="system.treats.max" value="{{system.treats.max}}" min="0">
+        <button type="button" class="mk-btn" data-action="longRest" data-tooltip="Новая серия: сбросить Царапины, вернуть Лакомства">Новая серия</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-block mk-b-xp">
+    <h3 class="mk-band">Текущие баллы опыта (БО)</h3>
+    <div class="mk-row mk-xp">
+      <label>Уровень <input type="number" name="system.xp.level" value="{{system.xp.level}}" min="1" max="30"></label>
+      <label>Опыт <input type="number" name="system.xp.value" value="{{system.xp.value}}" min="0"></label>
+      <span class="mk-hint">до следующего уровня: {{system.xpNext}}</span>
+    </div>
+    {{#if mk.rules.beyondLevel10}}
+    <p class="mk-hint">Выше 10 уровня: новый уровень стоит опыта, равному текущему уровню; за уровень — апгрейд из списка Level 10+.</p>
+    {{/if}}
+  </section>
+
+</section>

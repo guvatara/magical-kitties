@@ -1,0 +1,16 @@
+<div class="mk-sheet mk-item">
+
+  <header class="mk-header mk-item-header">
+    <img class="mk-portrait mk-item-icon" src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{document.name}}">
+    <div class="mk-header-main">
+      <div class="mk-item-type">{{itemTypeLabel}}</div>
+      <input class="mk-name" type="text" name="name" value="{{document.name}}" placeholder="Название">
+    </div>
+  </header>
+
+  <section class="mk-block">
+    <h3>Описание</h3>
+    {{editor system.description target="system.description" button=true editable=editable engine="prosemirror"}}
+  </section>
+
+</div>

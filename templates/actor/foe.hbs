@@ -1,0 +1,31 @@
+<section class="tab mk-sheet mk-foe{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+
+  <section class="mk-attrs">
+    {{#each mk.attrs}}
+      <div class="mk-attr">
+        <span class="mk-attr-label">{{label}}</span>
+        <span class="mk-attr-latin">{{latin}}</span>
+        <input class="mk-attr-input" type="number" name="system.difficulty.{{key}}" value="{{value}}" min="3" max="6">
+      </div>
+    {{/each}}
+  </section>
+
+  <section class="mk-trackers">
+    <div class="mk-tracker {{#if system.knockedOut}}mk-ko{{/if}}">
+      <span class="mk-tracker-label">Царапины</span>
+      <div class="mk-dots">{{#each mk.owieDots}}<span class="mk-dot {{#if this}}on{{/if}}"></span>{{/each}}</div>
+      <input type="number" name="system.owies.value" value="{{system.owies.value}}" min="0">
+      <span class="mk-slash">/</span>
+      <input type="number" name="system.owies.max" value="{{system.owies.max}}" min="1" title="Лимит Царапин">
+      <button type="button" class="mk-btn" data-action="gainOwie">+ Царапина</button>
+      <button type="button" class="mk-btn" data-action="healOwie">−</button>
+      {{#if system.knockedOut}}<span class="mk-badge">Выведен из игры</span>{{/if}}
+    </div>
+  </section>
+
+  <section class="mk-block">
+    <h3>Реакции (осложнения)</h3>
+    <textarea name="system.reactions" rows="6" placeholder="Каждая строка — реакция, например: пугает громким лаем; хватает за хвост">{{system.reactions}}</textarea>
+  </section>
+
+</section>

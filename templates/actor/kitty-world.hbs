@@ -1,0 +1,19 @@
+<section class="tab mk-sheet{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+
+  <section class="mk-block mk-two-col">
+    <div>
+      <h3 class="mk-band mk-band-navy">Родной город</h3>
+      <input type="text" name="system.hometown" value="{{system.hometown}}" placeholder="Где живёт котёнок">
+    </div>
+    <div>
+      <h3 class="mk-band mk-band-navy">Хозяин</h3>
+      <input type="text" name="system.human.name" value="{{system.human.name}}" placeholder="Имя хозяина">
+    </div>
+  </section>
+
+  <section class="mk-block">
+    <h3 class="mk-band mk-band-navy">Проблема хозяина</h3>
+    <input type="text" name="system.human.problem" value="{{system.human.problem}}" placeholder="Проблема хозяина (и её ранг)">
+  </section>
+
+</section>

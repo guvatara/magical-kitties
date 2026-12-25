@@ -1,0 +1,18 @@
+{
+  "TYPES": {
+    "Actor": {
+      "kitty": "Kitty",
+      "foe": "Foe",
+      "disaster": "Disaster"
+    },
+    "Item": {
+      "talent": "Talent",
+      "power": "Power",
+      "flaw": "Flaw",
+      "bonusFeature": "Bonus Feature"
+    }
+  },
+  "MK": {
+    "Check": "Check"
+  }
+}

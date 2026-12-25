@@ -1,0 +1,14 @@
+# материалы из книг Atlas Games — в репозиторий не входят (см. NOTICE.md)
+/assets/comics/
+/assets/gm-kit/
+/assets/maps/
+/assets/ru-sheets/
+/packs/comic-big/
+/packs/gm-kit/
+/packs/maps/
+
+# сборки и прочее
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          python3 - "$VERSION" <<'PY'
+          import json, sys
+          version = sys.argv[1]
+          with open("system.json", encoding="utf-8") as f:
+              data = json.load(f)
+          data["version"] = version
+          with open("system.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("system.json version =", version)
+          PY
+          python3 -c "import json; d=json.load(open('system.json')); print(d['id'], d['version'], len(d['packs']))"
+          grep -q "\"version\": \"$VERSION\"" system.json
+
+      - name: Build system archive
+        run: |
+          zip -r magical-kitties.zip . \
+            -x '.git/*' -x '.github/*' -x '.gitignore' -x '.gitattributes' \
+               'assets/comics/*' 'assets/gm-kit/*' 'assets/maps/*' 'assets/ru-sheets/*' \
+               'packs/comic-big/*' 'packs/gm-kit/*' 'packs/maps/*' \
+               '*.zip'
+          unzip -l magical-kitties.zip
+          test "$(unzip -l magical-kitties.zip | grep -c 'system.json')" -ge 1
+          test "$(unzip -l magical-kitties.zip | grep -c '\.comics\|big-adventure')" -eq 0
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            magical-kitties.zip
+            system.json
+          fail_on_unmatched_files: true
