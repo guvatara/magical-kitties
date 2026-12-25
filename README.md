@@ -3,6 +3,11 @@
 Неофициальная реализация настольной ролевой игры **Magical Kitties Save the Day** (2-е издание,
 Matthew J. Hanson, Justin Alexander, Michelle Nephew; Atlas Games) для Foundry Virtual Tabletop.
 
+![Foundry v13–v14](https://img.shields.io/badge/foundry-v13%20%7C%20v14-orange)
+[![CI](https://github.com/guvatara/magical-kitties/actions/workflows/ci.yml/badge.svg)](https://github.com/guvatara/magical-kitties/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/guvatara/magical-kitties)](https://github.com/guvatara/magical-kitties/releases/latest)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/license-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
+
 ## Лицензия и атрибуция
 
 Текст правил Magical Kitties Save the Day открыт под

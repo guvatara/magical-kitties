@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in module/*.mjs; do node --check "$f"; done
+          echo "syntax ok"
+
+      - name: Validate system.json
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          d = json.load(open('system.json', encoding='utf-8'))
+          for field in ('id', 'title', 'version', 'compatibility', 'authors', 'license', 'esmodules', 'packs'):
+              assert d.get(field), f'нет обязательного поля: {field}'
+          for f in d['esmodules']:
+              assert os.path.exists(f), f'нет модуля: {f}'
+          for st in d.get('styles', []):
+              assert os.path.exists(st), f'нет стиля: {st}'
+          for lang in d.get('languages', []):
+              json.load(open(lang['path'], encoding='utf-8'))
+          for pack in d['packs']:
+              p = 'packs/' + pack['name']
+              assert os.path.isdir(p), f'нет пака: {p}'
+              assert os.path.exists(f'{p}/CURRENT'), f'пак не LevelDB: {p}'
+          print(f"ok: {d['id']} {d['version']}, паков: {len(d['packs'])}, языков: {len(d.get('languages', []))}")
+          PY
+
+      - name: Check excluded artwork is not committed
+        run: |
+          if git ls-files | grep -E 'assets/(comics|gm-kit|maps|ru-sheets)/|packs/(comic-big|gm-kit|maps)/'; then
+            echo "В репозиторий попал арт из книг Atlas Games — см. NOTICE.md"; exit 1
+          fi
+          echo "арт-материалов нет"
+
+      - name: Check docs presence
+        run: |
+          for f in README.md LICENSE.md NOTICE.md CHANGELOG.md; do test -f "$f"; done
+          echo "docs ok"
