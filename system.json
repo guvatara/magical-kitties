@@ -23,6 +23,13 @@
   "url": "https://github.com/guvatara/magical-kitties",
   "manifest": "https://github.com/guvatara/magical-kitties/releases/latest/download/system.json",
   "download": "https://github.com/guvatara/magical-kitties/releases/latest/download/magical-kitties.zip",
+  "media": [
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/guvatara/magical-kitties/main/assets/cover.jpg",
+      "caption": "Magical Kitties Save the Day — система для Foundry VTT"
+    }
+  ],
   "esmodules": [
     "module/magical-kitties.mjs"
   ],
@@ -465,13 +472,6 @@
       "system": "magical-kitties",
       "private": false,
       "flags": {}
-    }
-  ],
-  "media": [
-    {
-      "type": "cover",
-      "url": "https://raw.githubusercontent.com/guvatara/magical-kitties/main/assets/cover.jpg",
-      "caption": "Magical Kitties Save the Day — система для Foundry VTT"
     }
   ]
 }
