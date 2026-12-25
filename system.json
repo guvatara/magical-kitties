@@ -2,7 +2,7 @@
   "id": "magical-kitties",
   "title": "Magical Kitties Save the Day",
   "description": "Неофициальная система для настольной ролевой игры «Magical Kitties Save the Day» (2-е издание). Котёнок с тайной магией спасает своего человека от проблем: три атрибута, пул d6 против сложности 3–6, Ушибы, Травмы, Угощения и Опыт. Текст правил: CC BY-SA 4.0, © Trident, Inc. d/b/a Atlas Games.",
-  "version": "0.41.1",
+  "version": "0.41.2",
   "compatibility": {
     "minimum": "13",
     "verified": "14.371",

@@ -2,6 +2,13 @@
 
 Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/).
 
+## [0.41.2] — 2026-12-25
+
+### Добавлено
+- Бейджи в README: Foundry v13–v14, CI, версия релиза, лицензия.
+- CI-проверки (`.github/workflows/ci.yml`): синтаксис модулей, валидация `system.json` и паков,
+  отсутствие арт-материалов из книг, наличие README/LICENSE/NOTICE/CHANGELOG.
+
 ## [0.41.1] — 2026-12-25
 
 ### Изменено
