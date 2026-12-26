@@ -1,0 +1,492 @@
+{
+  "id": "magical-kitties",
+  "title": "Magical Kitties Save the Day",
+  "description": "Неофициальная система для настольной ролевой игры «Magical Kitties Save the Day» (2-е издание). Котёнок с тайной магией спасает своего человека от проблем: три атрибута, пул d6 против сложности 3–6, Ушибы, Травмы, Угощения и Опыт. Текст правил: CC BY-SA 4.0, © Trident, Inc. d/b/a Atlas Games.",
+  "version": "0.41.2",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Русеф (профиль rpg-gm)",
+      "flags": {}
+    }
+  ],
+  "license": [
+    "CC-BY-SA-4.0"
+  ],
+  "readme": "README.md",
+  "esmodules": [
+    "module/magical-kitties.mjs"
+  ],
+  "styles": [
+    "styles/kitty.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "kitty": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "foe": {
+        "htmlFields": [
+          "notes",
+          "ingredients"
+        ]
+      },
+      "disaster": {
+        "htmlFields": [
+          "notes",
+          "ingredients"
+        ]
+      }
+    },
+    "Item": {
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "power": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "flaw": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "bonusFeature": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "primaryTokenAttribute": "owies",
+  "secondaryTokenAttribute": "treats",
+  "flags": {},
+  "packs": [
+    {
+      "name": "talents",
+      "label": "Таланты",
+      "path": "packs/talents.db",
+      "type": "Item",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "powers",
+      "label": "Волшебные силы",
+      "path": "packs/powers.db",
+      "type": "Item",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "flaws",
+      "label": "Недостатки",
+      "path": "packs/flaws.db",
+      "type": "Item",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-foes",
+      "label": "Враги: Ривер-Сити",
+      "path": "packs/rc-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-disasters",
+      "label": "Катастрофы: Ривер-Сити",
+      "path": "packs/rc-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-locations",
+      "label": "Локации: Ривер-Сити",
+      "path": "packs/rc-locations.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-problems",
+      "label": "Проблемы города: Ривер-Сити",
+      "path": "packs/rc-problems.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rb-foes",
+      "label": "Враги (книга правил)",
+      "path": "packs/rb-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rb-disasters",
+      "label": "Катастрофы (книга правил)",
+      "path": "packs/rb-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-adventure",
+      "label": "Приключение: Save the Library!",
+      "path": "packs/rc-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "pu-powers",
+      "label": "Волшебные силы (Power Up!)",
+      "path": "packs/pu-powers.db",
+      "type": "Item",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "pu-rules",
+      "label": "Power Up!: правила и эпические угрозы",
+      "path": "packs/pu-rules.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "rc-cast",
+      "label": "Персонажи: Ривер-Сити",
+      "path": "packs/rc-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "comic-big",
+      "label": "Комикс: The Big Adventure",
+      "path": "packs/comic-big.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "ai-foes",
+      "label": "Враги: Alien Invasion",
+      "path": "packs/ai-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "ai-disasters",
+      "label": "Катастрофы: Alien Invasion",
+      "path": "packs/ai-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "ai-locations",
+      "label": "Локации: Alien Invasion",
+      "path": "packs/ai-locations.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "ai-cast",
+      "label": "Персонажи: Alien Invasion",
+      "path": "packs/ai-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "ai-adventure",
+      "label": "Alien Invasion: приключения",
+      "path": "packs/ai-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-foes",
+      "label": "Враги: Wild Ones",
+      "path": "packs/wo-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-disasters",
+      "label": "Катастрофы: Wild Ones",
+      "path": "packs/wo-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-locations",
+      "label": "Локации: Wild Ones",
+      "path": "packs/wo-locations.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-cast",
+      "label": "Персонажи: Wild Ones",
+      "path": "packs/wo-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-problems",
+      "label": "Проблемы: Wild Ones",
+      "path": "packs/wo-problems.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "wo-adventure",
+      "label": "Wild Ones: Save the Golden Guardian",
+      "path": "packs/wo-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-foes",
+      "label": "Враги: Mars Colony",
+      "path": "packs/mc-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-disasters",
+      "label": "Катастрофы: Mars Colony",
+      "path": "packs/mc-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-locations",
+      "label": "Локации: Mars Colony",
+      "path": "packs/mc-locations.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-cast",
+      "label": "Персонажи: Mars Colony",
+      "path": "packs/mc-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-problems",
+      "label": "Проблемы: Mars Colony",
+      "path": "packs/mc-problems.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "mc-adventure",
+      "label": "Mars Colony: Save the First Colony Base",
+      "path": "packs/mc-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "maps",
+      "label": "Карты",
+      "path": "packs/maps.db",
+      "type": "Scene",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-foes",
+      "label": "Враги: Kitty Noir",
+      "path": "packs/kn-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-disasters",
+      "label": "Катастрофы: Kitty Noir",
+      "path": "packs/kn-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-problems",
+      "label": "Проблемы: Kitty Noir",
+      "path": "packs/kn-problems.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-locations",
+      "label": "Локации: Kitty Noir",
+      "path": "packs/kn-locations.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-cast",
+      "label": "Персонажи: Kitty Noir",
+      "path": "packs/kn-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "kn-adventure",
+      "label": "Kitty Noir: приключения",
+      "path": "packs/kn-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-foes",
+      "label": "Враги: Fantastica",
+      "path": "packs/fa-foes.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-disasters",
+      "label": "Катастрофы: Fantastica",
+      "path": "packs/fa-disasters.db",
+      "type": "Actor",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-cast",
+      "label": "Персонажи: Fantastica",
+      "path": "packs/fa-cast.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-problems",
+      "label": "Проблемы: Fantastica",
+      "path": "packs/fa-problems.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-kingdoms",
+      "label": "Королевства Fantastica",
+      "path": "packs/fa-kingdoms.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "fa-adventure",
+      "label": "Fantastica: приключения",
+      "path": "packs/fa-adventure.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    },
+    {
+      "name": "gm-kit",
+      "label": "Печатные материалы (GM Kit, RU-листы)",
+      "path": "packs/gm-kit.db",
+      "type": "JournalEntry",
+      "system": "magical-kitties",
+      "private": false,
+      "flags": {}
+    }
+  ]
+}
